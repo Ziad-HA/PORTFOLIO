@@ -159,3 +159,8 @@ html.is-loading, html.is-loading body { overflow: hidden; }
   .floating-cta { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 70; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--accent); color: #050505; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 10px 30px rgba(0, 0, 0, .55), 0 0 26px rgba(124, 192, 168, .12); transform: translate(-50%, 90px); opacity: 0; pointer-events: none; transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .3s ease; white-space: nowrap; }
   .floating-cta.is-visible { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
 }
+
+/* Typography: Space Grotesk + DM Sans */
+.nav-logo { font-weight: 700; letter-spacing: .1em; }
+.app .hero .hero-name { font-weight: 700; letter-spacing: -.05em; }
+.hero-role-line, .section-head h2, .about-title, .contact-panel h2 { font-weight: 600; }

@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource/syne/800.css'
+import '@fontsource-variable/space-grotesk'
+import '@fontsource-variable/dm-sans'
 import './index.css'
 import App from './App.jsx'
 import './compact.css'
