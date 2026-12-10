@@ -42,7 +42,7 @@ export default function HeroScene() {
         className="hero-spotlight"
         style={{
           background:
-            'radial-gradient(650px circle at var(--mx, 50%) var(--my, 35%), rgba(61, 220, 132, 0.12), transparent 60%)',
+            'radial-gradient(650px circle at var(--mx, 50%) var(--my, 35%), rgba(124, 192, 168, 0.12), transparent 60%)',
         }}
       />
 

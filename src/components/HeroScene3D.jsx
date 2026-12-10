@@ -36,10 +36,10 @@ export default function HeroScene3D() {
     const rig = new THREE.Group()
     scene.add(rig)
 
-    const accent = new THREE.Color('#3ddc84')
-    const light = new THREE.Color('#a8f5c8')
+    const accent = new THREE.Color('#7cc0a8')
+    const light = new THREE.Color('#cfeadf')
 
-    const knotMat = new THREE.MeshBasicMaterial({ color: accent, wireframe: true, transparent: true, opacity: 0.34 })
+    const knotMat = new THREE.MeshBasicMaterial({ color: accent, wireframe: true, transparent: true, opacity: 0.26 })
     const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.7, 0.46, coarse ? 110 : 200, coarse ? 12 : 18, 2, 3), knotMat)
     const coreMat = new THREE.MeshBasicMaterial({ color: light, wireframe: true, transparent: true, opacity: 0.85 })
     const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.85, 1), coreMat)
@@ -81,7 +81,7 @@ export default function HeroScene3D() {
       rig.position.set(base.x, base.y + state.scroll * 1.2, -state.scroll * 5)
       rig.rotation.z = state.scroll * 1.1
       const fade = 1 - state.scroll
-      knotMat.opacity = 0.34 * fade
+      knotMat.opacity = 0.26 * fade
       coreMat.opacity = 0.85 * fade
       dotsMat.opacity = 0.75 * fade
     }
