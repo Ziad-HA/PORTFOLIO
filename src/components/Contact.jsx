@@ -1,4 +1,5 @@
 import { motion } from 'motion/react'
+import GhostText from './GhostText'
 import { whatsappMessage, whatsappNumber } from '../data/contact'
 
 export default function Contact() {
@@ -6,6 +7,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section contact">
+      <GhostText className="contact-ghost" from={-6} to={-36}>LET’S TALK — LET’S TALK —</GhostText>
       <motion.div className="contact-panel" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
         <p className="kicker">04 — HAVE A PROJECT IN MIND?</p>
         <h2>LET’S MAKE<br /><span>IT WORK.</span></h2>

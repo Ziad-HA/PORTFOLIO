@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@fontsource/syne": "^5.3.0",
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.1",
     "motion": "^14.14.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

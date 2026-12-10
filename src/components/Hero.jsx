@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react'
 import HeroScene from './HeroScene'
+import GhostText from './GhostText'
 import CodeTerminal from './CodeTerminal'
 import './HeroMotion.css'
 
@@ -16,6 +17,7 @@ export default function Hero() {
     <section id="top" className="hero">
       <div className="hero-canvas"><HeroScene /></div>
       <div className="hero-vignette" />
+      <GhostText className="hero-ghost" from={-4} to={-34}>PORTFOLIO — PORTFOLIO —</GhostText>
       <div className="hero-symbols" aria-hidden="true">
         {symbols.map((symbol) => <span key={symbol}>{symbol}</span>)}
       </div>
