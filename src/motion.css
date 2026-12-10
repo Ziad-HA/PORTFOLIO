@@ -70,3 +70,69 @@ html.is-loading, html.is-loading body { overflow: hidden; }
   .hero-ghost { display: none; }
   .app .skill-grid li { overflow-wrap: normal; hyphens: none; word-break: normal; font-size: 11px; padding: 10px 6px; }
 }
+
+/* ===== Hero: big name, 3D scene, clearer buttons, mobile nav ===== */
+.hero-3d { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.4s ease; }
+.hero-3d.is-ready { opacity: 1; }
+.hero-3d canvas { display: block; width: 100%; height: 100%; }
+
+.app .hero .hero-content { grid-template-columns: 1.15fr .85fr; grid-template-areas: "head head" "copy term"; row-gap: clamp(18px, 3vh, 34px); align-items: start; padding-top: clamp(96px, 13vh, 140px); padding-bottom: 90px; }
+.app .hero .hero-headline { grid-area: head; }
+.app .hero .hero-copy { grid-area: copy; }
+.app .hero .hero-terminal { grid-area: term; align-self: start; }
+.app .hero .hero-name { font-size: clamp(88px, 17vw, 236px); line-height: .8; letter-spacing: -.045em; }
+.app .hero h1.hero-title { gap: 4px; }
+.app .hero .hero-role-line { font-size: clamp(26px, 4vw, 52px); padding-bottom: 8px; }
+
+/* buttons: one clear primary, one quiet secondary */
+.app .hero .btn-primary { min-height: 54px; padding: 0 26px; font-size: 14px; gap: 12px; }
+.app .hero .btn-primary .btn-arrow { display: inline-block; font-size: 18px; transition: transform .3s ease; }
+.app .hero .btn-primary:hover .btn-arrow { transform: translate(4px, -4px) rotate(8deg); }
+.app .hero .btn-ghost { min-height: 54px; padding: 0 6px; border: 0; border-radius: 0; background: none; color: var(--muted); font-size: 12px; position: relative; }
+.app .hero .btn-ghost::after { content: ''; position: absolute; left: 6px; right: 6px; bottom: 12px; height: 1px; background: currentColor; transform-origin: left; transition: transform .3s ease; }
+.app .hero .btn-ghost:hover { color: var(--accent); }
+
+.hero-stats { margin-top: 18px; font-size: 12px; letter-spacing: .16em; color: var(--muted); }
+.hero-stats b { color: var(--accent); font-family: var(--font-display); font-size: 16px; margin-right: 4px; }
+.hero-stats i { font-style: normal; color: var(--accent); margin: 0 6px; }
+
+.app .hero .eyebrow { font-size: 13px; }
+.app .hero .hero-meta { font-size: 12px; letter-spacing: .18em; }
+.app .hero .hero-meta .pulse { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); animation: none; }
+.app .hero .hero-meta .pulse::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61, 220, 132, .6); animation: heroPing 1.8s ease-out infinite; }
+@keyframes heroPing { to { box-shadow: 0 0 0 12px rgba(61, 220, 132, 0); } }
+.app .hero .hero-meta a { color: var(--muted); }
+
+/* mobile nav: hamburger */
+.nav-toggle { display: none; }
+@media (max-width: 860px) {
+  .app .hero .hero-content { grid-template-columns: 1fr; grid-template-areas: "head" "copy" "term"; padding-top: 96px; }
+  .app .hero .hero-name { font-size: min(30vw, 190px); }
+  .app .hero .hero-role-line { font-size: clamp(26px, 8vw, 44px); }
+  .app .hero .lede { display: block; font-size: 15px; margin-top: 14px; }
+  .app .hero .hero-proof { display: flex; }
+  .app .hero .hero-actions { margin-top: 18px; gap: 6px 14px; align-items: center; }
+  .app .hero .btn-primary { flex: 1 1 210px; }
+  .app .hero .btn-ghost { flex: none; white-space: nowrap; }
+  .app .hero .hero-terminal .code-line:nth-child(n+5) { display: none; }
+  .app .hero .hero-terminal .terminal-footer { display: none; }
+  .nav-toggle { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 44px; height: 44px; margin: -10px -8px -10px 0; background: none; border: 0; cursor: pointer; }
+  .nav-toggle i { width: 22px; height: 2px; background: var(--ink); transition: transform .3s ease, opacity .2s ease; }
+  .nav.is-open .nav-toggle i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav.is-open .nav-toggle i:nth-child(2) { opacity: 0; }
+  .nav.is-open .nav-toggle i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav { flex-wrap: wrap; }
+  .nav nav { display: none; flex: 1 1 100%; flex-direction: column; align-items: stretch; gap: 0; padding-top: 8px; font-size: 15px; letter-spacing: .14em; }
+  .nav.is-open nav { display: flex; }
+  .nav nav a { padding: 15px 4px; border-top: 1px solid var(--line); }
+  .nav nav a::after { display: none; }
+}
+
+/* narrow phones: undo the old stacked nav and full-width button rules */
+@media (max-width: 860px) {
+  .app .nav { flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; }
+  .app .nav nav { width: auto; justify-content: flex-start; }
+  .app .hero .hero-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .app .hero .hero-actions a { width: auto; }
+  .app .hero .btn-primary { min-height: 54px; height: auto; }
+}

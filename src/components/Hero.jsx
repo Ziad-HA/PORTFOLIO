@@ -1,21 +1,71 @@
-import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react'
+import { lazy, Suspense, useRef } from 'react'
+import { motion } from 'motion/react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useGSAP } from '@gsap/react'
 import HeroScene from './HeroScene'
 import GhostText from './GhostText'
 import CodeTerminal from './CodeTerminal'
+import { projects } from '../data/projects'
 import './HeroMotion.css'
+
+gsap.registerPlugin(useGSAP, ScrollTrigger)
+
+const HeroScene3D = lazy(() => import('./HeroScene3D'))
 
 const tags = ['React', 'Next.js', 'Responsive UI', 'Interaction design']
 const symbols = ['</>', '{ }', '=>', '( )', ';', '[ ]', '//', '&&']
 
 export default function Hero() {
-  const reduceMotion = useReducedMotion()
-  const { scrollY } = useScroll()
-  // the name drifts a little slower than the page while scrolling away
-  const nameShift = useTransform(scrollY, [0, 600], [0, reduceMotion ? 0 : 60])
+  const root = useRef(null)
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const letters = gsap.utils.toArray('.hero-letter > span')
+
+      // Letters rise in with a slight skew, then the role line follows.
+      gsap.from(letters, { yPercent: 125, skewX: -14, duration: 1.1, stagger: 0.09, delay: 0.15, ease: 'power4.out', clearProps: 'skewX' })
+      gsap.from('.hero-stat-number', { textContent: 0, duration: 1.4, delay: 0.9, ease: 'power2.out', snap: { textContent: 1 }, onUpdate() { this.targets()[0].textContent = String(Math.round(this.targets()[0].textContent)).padStart(2, '0') } })
+
+      // As the hero scrolls away each letter drifts at its own pace.
+      letters.forEach((letter, i) => {
+        gsap.to(letter, {
+          y: -(50 + i * 38),
+          skewX: (i % 2 ? 1 : -1) * 8,
+          ease: 'none',
+          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
+        })
+      })
+      gsap.to('.hero-role-line', { y: -70, opacity: 0.15, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: '70% top', scrub: true } })
+
+      // Magnetic buttons on devices with a real pointer.
+      if (window.matchMedia('(pointer: fine)').matches) {
+        gsap.utils.toArray('.hero-actions a').forEach((btn) => {
+          const x = gsap.quickTo(btn, 'x', { duration: 0.5, ease: 'power3' })
+          const y = gsap.quickTo(btn, 'y', { duration: 0.5, ease: 'power3' })
+          const move = (e) => {
+            const r = btn.getBoundingClientRect()
+            x((e.clientX - (r.left + r.width / 2)) * 0.28)
+            y((e.clientY - (r.top + r.height / 2)) * 0.4)
+          }
+          const leave = () => { x(0); y(0) }
+          btn.addEventListener('pointermove', move)
+          btn.addEventListener('pointerleave', leave)
+        })
+      }
+    })
+
+    return () => mm.revert()
+  }, { scope: root })
 
   return (
-    <section id="top" className="hero">
-      <div className="hero-canvas"><HeroScene /></div>
+    <section id="top" className="hero" ref={root}>
+      <div className="hero-canvas">
+        <HeroScene />
+        <Suspense fallback={null}><HeroScene3D /></Suspense>
+      </div>
       <div className="hero-vignette" />
       <GhostText className="hero-ghost" from={-4} to={-34}>PORTFOLIO — PORTFOLIO —</GhostText>
       <div className="hero-symbols" aria-hidden="true">
@@ -23,33 +73,33 @@ export default function Hero() {
       </div>
 
       <div className="hero-content">
-        <div className="hero-copy">
+        <div className="hero-headline">
           <motion.p className="eyebrow" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
             WEB DEVELOPER · REACT & NEXT.JS
           </motion.p>
 
           <h1 className="hero-title" aria-label="Nobi, Web Developer">
-            <motion.span className="hero-name" aria-hidden="true" style={{ y: nameShift }}>
+            <span className="hero-name" aria-hidden="true">
               {'NOBI'.split('').map((letter, i) => (
-                <motion.span className="hero-letter" key={letter + i} whileTap={{ y: -12, scale: 1.08 }}>
-                  <motion.span style={{ '--i': i }} initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ delay: 0.25 + i * 0.09, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
-                    {letter}
-                  </motion.span>
-                </motion.span>
+                <span className="hero-letter" key={letter + i}>
+                  <span style={{ '--i': i }}>{letter}</span>
+                </span>
               ))}
-            </motion.span>
+            </span>
             <motion.span className="hero-role-line" aria-hidden="true" initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.75, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
               <span className="outline">Web</span> Developer
               <motion.i className="hero-underline" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 1.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
             </motion.span>
           </h1>
+        </div>
 
+        <div className="hero-copy">
           <motion.p className="lede" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
             I design and build responsive websites and digital experiences for brands and businesses — with a focus on thoughtful UI, smooth interactions, and reliable frontend code.
           </motion.p>
 
           <motion.div className="hero-actions" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55 }}>
-            <a className="btn-primary" href="#work">Explore my  work <span aria-hidden="true">↗</span></a>
+            <a className="btn-primary" href="#work">Explore my work <span className="btn-arrow" aria-hidden="true">↗</span></a>
             <a className="btn-ghost" href="#contact">Start a project</a>
           </motion.div>
           <ul className="hero-proof" aria-label="Core focus">
@@ -59,6 +109,7 @@ export default function Hero() {
               </motion.li>
             ))}
           </ul>
+          <p className="hero-stats"><b className="hero-stat-number">{String(projects.length).padStart(2, '0')}</b> SELECTED PROJECTS <i aria-hidden="true">/</i> ALEXANDRIA, EGYPT</p>
         </div>
 
         <motion.div className="hero-terminal" initial={{ opacity: 0, y: 60, scale: 0.94 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
