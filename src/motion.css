@@ -47,12 +47,12 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 
 /* Phone version of the gallery: one tall card per swipe of the page */
 @media (max-width: 899px) {
-  .app .work-gallery .work-pin { padding: 76px 0 20px; gap: 14px; }
+  .app .work-gallery .work-pin { padding: 72px 0 16px; gap: 12px; justify-content: flex-start; }
   .app .work-gallery .section-head { width: calc(100% - 40px); }
   .app .work-gallery .section-head h2 { font-size: clamp(26px, 8vw, 36px); }
   .app .work-gallery .project-grid { gap: 7vw; padding: 0 8vw 0 8vw; }
   .app .work-gallery .project-card,
-  .app .work-gallery .project-card:first-child { grid-template-columns: 1fr; grid-template-rows: 44% 1fr; width: 84vw; height: min(64svh, 560px); }
+  .app .work-gallery .project-card:first-child { grid-template-columns: 1fr; grid-template-rows: 44% 1fr; width: 84vw; height: min(calc(100svh - 190px), 620px); }
   .app .work-gallery .project-media { aspect-ratio: auto; height: 100%; }
   .app .work-gallery .project-body { overflow: hidden; padding: 14px 16px 16px; gap: 2px; }
   .app .work-gallery .project-top { display: flex; font-size: 9px; }
@@ -106,7 +106,9 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 /* mobile nav: hamburger */
 .nav-toggle { display: none; }
 @media (max-width: 860px) {
-  .app .hero .hero-content { grid-template-columns: 1fr; grid-template-areas: "head" "copy" "term"; padding-top: 96px; }
+  .app .hero .hero-content { grid-template-columns: 1fr; grid-template-rows: auto auto auto; align-content: start; grid-template-areas: "head" "copy" "term"; row-gap: 18px; padding-top: 88px; padding-bottom: 8px; min-height: 0; }
+  .app .hero { min-height: 0 !important; padding-bottom: 8px; }
+  .app .hero .hero-copy, .app .hero .hero-terminal { margin: 0; min-height: 0; }
   .app .hero .hero-name { font-size: min(21vw, 150px); }
   .app .hero .hero-role-line { font-size: clamp(26px, 8vw, 44px); }
   .app .hero .lede { display: block; font-size: 15px; margin-top: 14px; }
@@ -164,3 +166,13 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 .nav-logo { font-weight: 700; letter-spacing: .1em; }
 .app .hero .hero-name { font-weight: 700; letter-spacing: -.05em; }
 .hero-role-line, .section-head h2, .about-title, .contact-panel h2 { font-weight: 600; }
+
+/* phone: remove dead space */
+@media (max-width: 699px) {
+  .about-ghost, .contact-ghost, .work-ghost { display: none; }
+  .app .section { padding-top: 28px; padding-bottom: 28px; }
+  .app .section.about, .app #about { padding-top: 20px !important; }
+  .app .skills .services-heading, .app .services-heading { margin-top: 22px; }
+  .app .contact { padding-top: 16px; }
+  .app .hero .hero-meta { margin-top: 6px !important; }
+}
