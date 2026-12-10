@@ -6,6 +6,7 @@ import { projects } from '../data/projects'
 import GhostText from './GhostText'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 const totalProjects = projects.length
 
@@ -16,8 +17,8 @@ export default function Projects() {
     const section = root.current
     const mm = gsap.matchMedia()
 
-    // Desktop: pin the section and slide the cards sideways, bending each one away from the centre.
-    mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
+    // Pin the section and slide the cards sideways, bending each one away from the centre.
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
       const pin = section.querySelector('.work-pin')
       const track = section.querySelector('.project-grid')
       const ghost = section.querySelector('.ghost span')
@@ -61,19 +62,6 @@ export default function Projects() {
         section.classList.remove('work-gallery')
         gsap.set(cards, { clearProps: 'all' })
       }
-    })
-
-    // Phones and reduced motion: normal grid, cards fade up once.
-    mm.add('(max-width: 899px), (prefers-reduced-motion: reduce)', () => {
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (reduce) return undefined
-      gsap.set('.project-card', { opacity: 0, y: 40 })
-      ScrollTrigger.batch('.project-card', {
-        start: 'top 90%',
-        once: true,
-        onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.12, overwrite: true }),
-      })
-      return undefined
     })
 
     return () => mm.revert()

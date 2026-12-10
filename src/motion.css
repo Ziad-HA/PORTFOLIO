@@ -25,7 +25,7 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 
 /* Desktop gallery: pinned, cards slide sideways and bend away from the centre */
 .app .work-gallery { width: 100%; max-width: none; padding: 0; margin: 0; }
-.app .work-gallery .work-pin { position: relative; display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 3vh, 34px); height: 100vh; overflow: hidden; padding: 84px 0 28px; }
+.app .work-gallery .work-pin { position: relative; display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 3vh, 34px); height: 100vh; height: 100svh; overflow: hidden; padding: 84px 0 28px; }
 .app .work-gallery .section-head { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
 .app .work-gallery .section-head h2 { font-size: clamp(30px, 4.2vw, 56px); }
 .app .work-gallery .section-head .hint { display: none; }
@@ -43,4 +43,30 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ghost span { transform: none !important; }
+}
+
+/* Phone version of the gallery: one tall card per swipe of the page */
+@media (max-width: 899px) {
+  .app .work-gallery .work-pin { padding: 76px 0 20px; gap: 14px; }
+  .app .work-gallery .section-head { width: calc(100% - 40px); }
+  .app .work-gallery .section-head h2 { font-size: clamp(26px, 8vw, 36px); }
+  .app .work-gallery .project-grid { gap: 7vw; padding: 0 8vw 0 8vw; }
+  .app .work-gallery .project-card,
+  .app .work-gallery .project-card:first-child { grid-template-columns: 1fr; grid-template-rows: 44% 1fr; width: 84vw; height: min(64svh, 560px); }
+  .app .work-gallery .project-media { aspect-ratio: auto; height: 100%; }
+  .app .work-gallery .project-body { overflow: hidden; padding: 14px 16px 16px; gap: 2px; }
+  .app .work-gallery .project-top { display: flex; font-size: 9px; }
+  .app .work-gallery .project-body > p { display: block; font-size: 13px; line-height: 1.5; margin: 4px 0 0; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .app .work-gallery .project-body h3 { font-size: 19px; line-height: 1.2; margin: 6px 0 2px; letter-spacing: 0; }
+  .app .work-gallery .project-details { display: none; }
+  .app .work-gallery .tags { display: flex; gap: 5px; margin-top: 8px; }
+  .app .work-gallery .tags li:nth-child(n+4) { display: none; }
+  .app .work-gallery .project-image-overlay { display: flex; }
+  .app .work-gallery .project-links { flex-direction: row; gap: 22px; margin-top: auto; padding-top: 8px; font-size: 11px; }
+  .app .work-gallery .project-links a { min-height: 36px; display: inline-flex; align-items: center; }
+
+  /* calmer background text and no broken words in the skill grid */
+  .ghost span { -webkit-text-stroke-color: rgba(242, 240, 235, .07); }
+  .hero-ghost { display: none; }
+  .app .skill-grid li { overflow-wrap: normal; hyphens: none; word-break: normal; font-size: 11px; padding: 10px 6px; }
 }
