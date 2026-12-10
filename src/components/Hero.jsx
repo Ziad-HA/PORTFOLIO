@@ -13,6 +13,9 @@ gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 const HeroScene3D = lazy(() => import('./HeroScene3D'))
 
+// The preloader is still sliding away for ~0.9s, so the hero waits a beat and then plays in order.
+const T = 0.7
+
 const tags = ['React', 'Next.js', 'Responsive UI', 'Interaction design']
 const symbols = ['</>', '{ }', '=>', '( )', ';', '[ ]', '//', '&&']
 
@@ -26,8 +29,8 @@ export default function Hero() {
       const letters = gsap.utils.toArray('.hero-letter > span')
 
       // Letters rise in with a slight skew, then the role line follows.
-      gsap.from(letters, { yPercent: 125, skewX: -14, duration: 1.1, stagger: 0.09, delay: 0.15, ease: 'power4.out', clearProps: 'skewX' })
-      gsap.from('.hero-stat-number', { textContent: 0, duration: 1.4, delay: 0.9, ease: 'power2.out', snap: { textContent: 1 }, onUpdate() { this.targets()[0].textContent = String(Math.round(this.targets()[0].textContent)).padStart(2, '0') } })
+      gsap.from(letters, { yPercent: 125, skewX: -14, duration: 1.1, stagger: 0.09, delay: T + 0.1, ease: 'power4.out', clearProps: 'skewX' })
+      gsap.from('.hero-stat-number', { textContent: 0, duration: 1.4, delay: T + 1.5, ease: 'power2.out', snap: { textContent: 1 }, onUpdate() { this.targets()[0].textContent = String(Math.round(this.targets()[0].textContent)).padStart(2, '0') } })
 
       // As the hero scrolls away each letter drifts at its own pace.
       letters.forEach((letter, i) => {
@@ -74,7 +77,7 @@ export default function Hero() {
 
       <div className="hero-content">
         <div className="hero-headline">
-          <motion.p className="eyebrow" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
+          <motion.p className="eyebrow" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: T }}>
             WEB DEVELOPER · REACT & NEXT.JS
           </motion.p>
 
@@ -86,30 +89,30 @@ export default function Hero() {
                 </span>
               ))}
             </span>
-            <motion.span className="hero-role-line" aria-hidden="true" initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.75, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
+            <motion.span className="hero-role-line" aria-hidden="true" initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: T + 0.7, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
               <span className="outline">Web</span> Developer
-              <motion.i className="hero-underline" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 1.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
+              <motion.i className="hero-underline" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: T + 1.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
             </motion.span>
           </h1>
         </div>
 
         <div className="hero-copy">
-          <motion.p className="lede" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+          <motion.p className="lede" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: T + 0.95 }}>
             I design and build responsive websites and digital experiences for brands and businesses — with a focus on thoughtful UI, smooth interactions, and reliable frontend code.
           </motion.p>
 
-          <motion.div className="hero-actions" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55 }}>
+          <motion.div className="hero-actions" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: T + 1.15 }}>
             <a className="btn-primary" href="#work">Explore my work <span className="btn-arrow" aria-hidden="true">↗</span></a>
             <a className="btn-ghost" href="#contact">Start a project</a>
           </motion.div>
           <ul className="hero-proof" aria-label="Core focus">
             {tags.map((tag, i) => (
-              <motion.li key={tag} initial={{ opacity: 0, scale: 0.6, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: 0.9 + i * 0.12, type: 'spring', stiffness: 260, damping: 18 }}>
+              <motion.li key={tag} initial={{ opacity: 0, scale: 0.6, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: T + 1.35 + i * 0.1, type: 'spring', stiffness: 260, damping: 18 }}>
                 <span style={{ '--i': i }}>{tag}</span>
               </motion.li>
             ))}
           </ul>
-          <p className="hero-stats"><b className="hero-stat-number">{String(projects.length).padStart(2, '0')}</b> SELECTED PROJECTS <i aria-hidden="true">/</i> ALEXANDRIA, EGYPT</p>
+          <motion.p className="hero-stats" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: T + 1.8 }}><b className="hero-stat-number">{String(projects.length).padStart(2, '0')}</b> SELECTED PROJECTS <i aria-hidden="true">/</i> ALEXANDRIA, EGYPT</motion.p>
         </div>
 
         <motion.div className="hero-terminal" initial={{ opacity: 0, y: 60, scale: 0.94 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>

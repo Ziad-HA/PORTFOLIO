@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -9,6 +9,7 @@ gsap.registerPlugin(ScrollTrigger)
 // It follows the pointer, scales in on load and tumbles away as the hero scrolls out.
 export default function HeroScene3D() {
   const mount = useRef(null)
+  const [fallback, setFallback] = useState(false)
 
   useEffect(() => {
     const el = mount.current
@@ -16,10 +17,14 @@ export default function HeroScene3D() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const coarse = window.matchMedia('(pointer: coarse)').matches
 
+    // Weak devices get the lightweight CSS version instead of a heavy WebGL scene.
+    const weak = (navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 2
     let renderer
     try {
+      if (weak) throw new Error('low-end device')
       renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !coarse, powerPreference: 'high-performance' })
     } catch {
+      setFallback(true)
       return undefined
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2))
@@ -31,8 +36,8 @@ export default function HeroScene3D() {
     const rig = new THREE.Group()
     scene.add(rig)
 
-    const accent = new THREE.Color('#7fb08f')
-    const light = new THREE.Color('#bfe3c9')
+    const accent = new THREE.Color('#3ddc84')
+    const light = new THREE.Color('#a8f5c8')
 
     const knotMat = new THREE.MeshBasicMaterial({ color: accent, wireframe: true, transparent: true, opacity: 0.34 })
     const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.7, 0.46, coarse ? 110 : 200, coarse ? 12 : 18, 2, 3), knotMat)
@@ -153,5 +158,8 @@ export default function HeroScene3D() {
     }
   }, [])
 
+  if (fallback) {
+    return <div className="hero-3d hero-3d-fallback is-ready" aria-hidden="true"><i /><i /><i /></div>
+  }
   return <div className="hero-3d" ref={mount} aria-hidden="true" />
 }
