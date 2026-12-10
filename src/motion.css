@@ -107,7 +107,7 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 .nav-toggle { display: none; }
 @media (max-width: 860px) {
   .app .hero .hero-content { grid-template-columns: 1fr; grid-template-areas: "head" "copy" "term"; padding-top: 96px; }
-  .app .hero .hero-name { font-size: min(30vw, 190px); }
+  .app .hero .hero-name { font-size: min(21vw, 150px); }
   .app .hero .hero-role-line { font-size: clamp(26px, 8vw, 44px); }
   .app .hero .lede { display: block; font-size: 15px; margin-top: 14px; }
   .app .hero .hero-proof { display: flex; }
