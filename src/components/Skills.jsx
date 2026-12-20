@@ -50,7 +50,7 @@ export default function Skills() {
         <AnimatePresence mode="popLayout" initial={false}>
           {visible.map((skill) => (
             <motion.li key={skill.name} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} whileHover={{ y: -5 }} transition={{ type: 'spring', stiffness: 260, damping: 24 }}>
-              <span>{skill.name}</span><em>{skill.level}</em>
+              <i>{skill.category}</i><span>{skill.name}</span><em>{skill.level}</em>
             </motion.li>
           ))}
         </AnimatePresence>

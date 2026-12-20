@@ -106,7 +106,7 @@ export default function Projects() {
                 rel="noopener noreferrer"
                 aria-label={`Open ${project.title} live website`}
               >
-                <img src={project.image} alt={project.alt} loading="lazy" decoding="async" />
+                <img src={project.image} alt={project.alt} loading="lazy" decoding="async" /><span className="row-thumb-label">{project.number} — LIVE SITE ↗</span>
               </a>
               <div className="row-head">
                 <button
