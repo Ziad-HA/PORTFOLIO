@@ -23,6 +23,5 @@ export default function About(){
     </div>
    </div>
   </div>
-  <div className="about-marquee" aria-hidden="true"><div>REACT — NEXT.JS — MOTION — UI/UX — RESPONSIVE — REACT — NEXT.JS — MOTION — UI/UX — RESPONSIVE —&nbsp;</div></div>
  </section>
 }
