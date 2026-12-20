@@ -99,7 +99,7 @@ export default function Hero() {
 
         <div className="hero-copy">
           <motion.p className="lede" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: T + 0.95 }}>
-            I build websites for brands and businesses — from commercial invitation platforms to storefronts — with thoughtful UI, smooth interactions, and reliable code.
+            I build websites for brands and businesses — from storefronts to interactive brand experiences — with thoughtful UI, smooth interactions, and reliable code.
           </motion.p>
 
           <motion.div className="hero-actions" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: T + 1.15 }}>

@@ -10,7 +10,7 @@ export default function About() {
       <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.6 }}>
         <p className="kicker">01 — ABOUT</p>
         <h2 className="about-title">DESIGN MINDED. <span>DEVELOPMENT LED.</span></h2>
-        <p className="about-text">I’m Nobi, a web developer in Alexandria, Egypt. I build responsive, interactive websites with React and Next.js, with Node.js, Express and MongoDB when a project needs them — including commercial platforms people actually order from.</p>
+        <p className="about-text">I’m Nobi, a web developer in Alexandria, Egypt. I build responsive, interactive websites with React and Next.js, with Node.js, Express and MongoDB when a project needs them.</p>
         <ul className="about-chips">
           {strengths.map((item) => <li key={item}>{item}</li>)}
         </ul>

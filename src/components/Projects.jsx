@@ -74,7 +74,7 @@ export default function Projects() {
         <div className="section-head">
           <p className="kicker">02 — SELECTED WORK</p>
           <h2>BUILT TO BE<br /><span>EXPERIENCED.</span></h2>
-          <p className="hint">Commercial platforms first — real products people order from — then selected brand and storefront work.</p>
+          <p className="hint">Selected brand, storefront, and interactive website work.</p>
         </div>
 
         <div className="project-grid">
