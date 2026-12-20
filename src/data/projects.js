@@ -73,7 +73,7 @@ export const projects = [
     highlights: ['Training programs, packages, transformations, and client feedback', 'Booking demonstration interface with browser-local state', 'Fitness calculator with downloadable branded PDF results', 'WhatsApp contact links — no online payment or server-side booking is configured'],
     live: 'https://forma99.vercel.app/',
     repo: 'https://github.com/Ziad-HA/FORMA',
-    image: '/projects/forma-preview.webp',
+    image: 'https://forma99.vercel.app/images/hero-duo.jpg',
     alt: 'FORMA fitness website project preview',
   },
 ]
