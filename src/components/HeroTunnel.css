@@ -4,7 +4,7 @@
 
 .app .hero.hero-tunnel {
   position: relative;
-  height: 240svh;
+  height: 185svh;
   background: #050505;
 }
 .app .hero.hero-tunnel .tunnel-sticky {
@@ -84,7 +84,7 @@
   text-align: center;
   width: min(1240px, calc(100% - 40px));
   margin: 0 auto;
-  padding: clamp(36px, 6vh, 72px) 0 12px;
+  padding: clamp(20px, 3.5vh, 44px) 0 8px;
   will-change: transform, opacity;
 }
 .app .hero.hero-tunnel .tunnel-eyebrow {
@@ -146,7 +146,7 @@
   z-index: 2;
   width: min(1240px, calc(100% - 40px));
   margin: 0 auto;
-  padding: 0 0 92px;
+  padding: 0 0 78px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -183,7 +183,7 @@
 
 /* Phone: lighter tunnel (two rings), precise type, equal buttons. */
 @media (max-width: 980px) {
-  .app .hero.hero-tunnel { height: 200svh; }
+  .app .hero.hero-tunnel { height: 165svh; }
   .app .hero.hero-tunnel .tunnel-ring-2 { display: none; }
   .app .hero.hero-tunnel .tunnel-card { width: clamp(210px, 58vw, 300px); border-radius: 12px; }
   .app .hero.hero-tunnel .tunnel-card-label { padding: 8px 11px; font-size: 10px; letter-spacing: 0.12em; gap: 6px; }
@@ -208,7 +208,7 @@
     font-size: 13.5px;
     white-space: nowrap;
   }
-  .app .hero.hero-tunnel .hero-meta { padding-bottom: 88px; }
+  .app .hero.hero-tunnel .hero-meta { padding-bottom: 76px; }
   .app .hero.hero-tunnel .hero-meta .pulse { white-space: nowrap; }
 }
 

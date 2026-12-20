@@ -84,8 +84,8 @@ export default function Hero() {
         scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: 0.4 },
       })
       gsap.to('.tunnel-copy', {
-        scale: 0.9,
-        opacity: 0.18,
+        scale: 0.94,
+        opacity: 0.3,
         ease: 'none',
         scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: true },
       })

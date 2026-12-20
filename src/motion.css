@@ -19,7 +19,7 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 .about, .contact { overflow: visible; }
 .about-ghost, .contact-ghost { left: 50%; right: auto; width: 100vw; transform: translateX(-50%); }
 .contact-ghost span { -webkit-text-stroke-color: rgba(255, 46, 31, .22); }
-.contact { padding-top: clamp(130px, 20vw, 280px); }
+.contact { padding-top: clamp(72px, 10vw, 120px); }
 .work-ghost { bottom: 2%; top: auto; left: 0; right: 0; width: 100vw; }
 .work-ghost span { font-size: clamp(90px, 22vw, 340px); -webkit-text-stroke-color: rgba(255, 46, 31, .16); }
 
@@ -39,7 +39,7 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 @media (max-width: 899px) {
   .ghost span { font-size: clamp(54px, 22vw, 120px); }
   .hero-ghost { top: 8%; }
-  .contact { padding-top: 110px; }
+  .contact { padding-top: 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ghost span { transform: none !important; }

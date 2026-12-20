@@ -56,7 +56,9 @@ export const projects = [
     stack: ['React', 'JavaScript', 'Motion', 'Responsive UI'],
     highlights: ['Scroll-driven 3D video hero', 'Eclipse identity and storefront redesign', 'Cart and wishlist', 'Accessibility and performance polish'],
     repo: 'https://github.com/Ziad-HA/UMBRA',
-    image: '/projects/umbra-preview.svg',
+    live: 'https://umbra-nine-chi.vercel.app/',
+    liveLabel: 'VISIT LIVE SITE',
+    image: 'https://umbra-nine-chi.vercel.app/og.png',
     alt: 'UMBRA streetwear website preview',
   },
   {
@@ -71,7 +73,7 @@ export const projects = [
     highlights: ['Training programs, packages, transformations, and client feedback', 'Booking demonstration interface with browser-local state', 'Fitness calculator with downloadable branded PDF results', 'WhatsApp contact links — no online payment or server-side booking is configured'],
     live: 'https://forma99.vercel.app/',
     repo: 'https://github.com/Ziad-HA/FORMA',
-    image: '/projects/forma-preview.svg',
+    image: '/projects/forma-preview.webp',
     alt: 'FORMA fitness website project preview',
   },
 ]
