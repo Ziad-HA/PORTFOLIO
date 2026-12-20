@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import FloatingCTA from './components/FloatingCTA'
 import Preloader from './components/Preloader'
 import Cursor from './components/Cursor'
 import Navbar from './components/Navbar'
@@ -28,7 +27,6 @@ export default function App() {
           <Projects />
           <Skills />
           <Contact />
-          <FloatingCTA />
         </>
       )}
     </div>
