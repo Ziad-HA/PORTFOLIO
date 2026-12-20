@@ -27,7 +27,7 @@ export const projects = [
     highlights: ['Dedicated category and individual product pages', 'Product image galleries and product discovery interactions', 'Complete-the-outfit recommendations across categories', 'Responsive storefront layouts'],
     live: 'https://street-zeta.vercel.app/',
     repo: 'https://github.com/Ziad-HA/street',
-    image: '/projects/street-preview.webp',
+    image: 'https://street-zeta.vercel.app/products/hoodies/1-1.webp',
     alt: 'STREET streetwear storefront preview',
   },
   {
@@ -42,7 +42,7 @@ export const projects = [
     highlights: ['Shop, product details, collections, lookbook, wishlist, and bag', 'Cinematic intro and video-led hero with reduced-motion fallback', 'Interactive 3D presentation and account experience', 'Demo checkout UI — no real payments or orders are processed'],
     live: 'https://z-unseen.vercel.app/',
     repo: 'https://github.com/Ziad-HA/UNSEEN',
-    image: '/projects/unseen-preview.webp',
+    image: 'https://z-unseen.vercel.app/images/hero.jpg',
     alt: 'UNSEEN streetwear storefront preview',
   },
   {
@@ -58,7 +58,7 @@ export const projects = [
     repo: 'https://github.com/Ziad-HA/UMBRA',
     live: 'https://umbra-nine-chi.vercel.app/',
     liveLabel: 'VISIT LIVE SITE',
-    image: 'https://umbra-nine-chi.vercel.app/og.png',
+    image: '/projects/umbra-preview.svg',
     alt: 'UMBRA streetwear website preview',
   },
   {
