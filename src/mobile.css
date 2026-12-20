@@ -1,0 +1,183 @@
+/* Phone polish (2026-12-20): imported last, wins over legacy mobile rules.
+   Fixes: pill-nav links stacking vertically (legacy .nav nav column rule),
+   hero meta stacking, chat hook wrapping, hero buttons wrapping unevenly,
+   skill tabs below 44px + hidden horizontal scroll, small social tap targets. */
+
+@media (max-width: 860px) {
+  /* Floating pill nav: one row, always */
+  .app .nav.nav-pill {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    max-width: calc(100vw - 16px);
+    padding: 5px;
+  }
+  .app .nav-pill nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    flex: none;
+    width: auto;
+    padding: 0;
+    gap: 2px;
+  }
+  .app .nav-pill nav a { white-space: nowrap; }
+
+  /* Anchors land at the top; nav lives at the bottom now */
+  .app .section, .app #work, .app #about, .app #skills, .app #contact {
+    scroll-margin-top: 18px;
+  }
+
+  /* Hero meta: one row (legacy rule stacked it vertically) */
+  .app .hero.hero-modern .hero-meta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: calc(100% - 36px);
+    margin: 0 auto;
+    padding: 0 0 84px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+  .app .hero.hero-modern .hero-meta .pulse { white-space: nowrap; }
+
+  /* Skill tabs: wrap instead of hidden horizontal scroll, 44px targets */
+  .app .skill-tabs { flex-wrap: wrap; overflow-x: visible; gap: 8px; padding-bottom: 0; }
+  .app .skill-tabs button {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 12px;
+  }
+
+  /* Contact socials: real tap targets */
+  .app .contact-socials { gap: 4px 20px; margin-top: 30px; padding-top: 14px; }
+  .app .contact-socials a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 2px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Nav fits 360px with room to spare */
+  .app .nav-pill .nav-logo { padding: 0 7px 0 11px; font-size: 12px; letter-spacing: 0.06em; }
+  .app .nav-pill nav { font-size: 10px; letter-spacing: 0.05em; }
+  .app .nav-pill nav a { padding: 0 10px; min-height: 44px; }
+
+  /* Hero */
+  .app .hero.hero-modern .hero-content {
+    width: calc(100% - 36px);
+    padding: 34px 0 22px;
+    gap: 24px;
+  }
+  .app .hero.hero-modern .hero-chat {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+  .app .hero.hero-modern .chat-q,
+  .app .hero.hero-modern .chat-a { padding: 8px 13px; white-space: nowrap; }
+  .app .hero.hero-modern .hero-name { font-size: clamp(82px, 25vw, 118px); }
+  .app .hero.hero-modern .hero-role-line { font-size: clamp(29px, 8.8vw, 42px); margin-top: 8px; }
+  .app .hero.hero-modern .lede { font-size: 15px; line-height: 1.55; margin-top: 14px; }
+
+  /* Both CTAs share the row evenly */
+  .app .hero.hero-modern .hero-actions {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .app .hero.hero-modern .hero-actions a {
+    flex: 1 1 0;
+    width: auto;
+    min-height: 52px;
+    padding: 0 8px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .app .hero.hero-modern .hero-proof { gap: 7px; margin-top: 18px; }
+  .app .hero.hero-modern .hero-proof li span { padding: 8px 12px; font-size: 11px; }
+  .app .hero.hero-modern .hero-stats {
+    margin-top: 16px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    line-height: 1.7;
+  }
+
+  /* Floating cards row */
+  .app .hero.hero-modern .hero-cards { gap: 8px; }
+  .app .hero.hero-modern .hero-card-2 { translate: 0 7px; }
+  .app .hero.hero-modern .hero-card-label { padding: 8px 9px; font-size: 9.5px; letter-spacing: 0.1em; gap: 5px; }
+
+  /* Sections */
+  .app .section { width: calc(100% - 36px); }
+  .app .section-head h2 { font-size: clamp(32px, 9.5vw, 44px); line-height: 0.98; }
+  .app .kicker { font-size: 10px; letter-spacing: 0.2em; }
+  .app .about-title { font-size: clamp(25px, 7.4vw, 34px); }
+  .app .about-text { font-size: 15px; }
+
+  /* Project rows */
+  .row-main { grid-template-columns: 34px minmax(0, 1fr) 40px; gap: 10px; min-height: 80px; padding: 16px 2px; }
+  .row-title { font-size: clamp(26px, 8vw, 34px); }
+  .row-sub { font-size: 10px; letter-spacing: 0.12em; }
+  .row-plus { width: 40px; height: 40px; }
+  .row-panel-desc { font-size: 15px; }
+
+  /* Skills + services */
+  .app .skill-grid { gap: 8px; }
+  .app .skill-grid li {
+    min-height: 66px;
+    padding: 10px 6px;
+    font-size: 11.5px;
+    line-height: 1.3;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+  }
+  .app .service-card { padding: 16px 14px; min-height: 64px; }
+  .app .service-card h3 { font-size: 15px; line-height: 1.3; }
+
+  /* Contact */
+  .app .contact-panel { padding: 28px 20px; }
+  .app .contact-panel h2 { font-size: clamp(36px, 10.5vw, 50px); }
+  .app .contact-intro { font-size: 15px; line-height: 1.6; }
+  .app .contact-row { flex-wrap: nowrap; gap: 10px; margin-top: 22px; }
+  .app .contact-row > a {
+    flex: 1 1 0;
+    width: auto;
+    min-height: 52px;
+    padding: 0 8px;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  /* Footer */
+  .site-footer { padding-top: 38px; padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+  .footer-wordmark { font-size: clamp(84px, 26.5vw, 128px); }
+  .footer-bar { gap: 12px; margin-top: 30px; font-size: 10px; letter-spacing: 0.08em; }
+  .footer-bar a { white-space: nowrap; }
+}
+
+@media (max-width: 374px) {
+  /* 360px phones: last squeeze so nothing touches the edges */
+  .app .nav-pill .nav-logo { padding: 0 5px 0 9px; font-size: 11px; }
+  .app .nav-pill nav a { padding: 0 8px; }
+  .app .hero.hero-modern .hero-chat { font-size: 12.5px; }
+  .app .hero.hero-modern .chat-q,
+  .app .hero.hero-modern .chat-a { padding: 7px 11px; }
+  .app .hero.hero-modern .hero-actions a,
+  .app .contact-row > a { font-size: 10.5px; letter-spacing: 0.04em; }
+  .footer-bar { flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+}

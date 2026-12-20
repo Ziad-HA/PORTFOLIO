@@ -7,6 +7,7 @@ import App from './App.jsx'
 import './compact.css'
 import './motion.css'
 import './upgrade.css'
+import './mobile.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
