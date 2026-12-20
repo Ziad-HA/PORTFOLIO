@@ -160,10 +160,6 @@ export default function Hero() {
             </motion.span>
           </h1>
 
-          <motion.p className="lede" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: T + 0.95 }}>
-            Brand sites and storefronts that sell. React, motion, precise on every screen.
-          </motion.p>
-
           <motion.div className="hero-actions" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: T + 1.15 }}>
             <a className="btn-primary" href="#work">Explore my work <span className="btn-arrow" aria-hidden="true">↗</span></a>
             <a className="btn-ghost" href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>

@@ -32,7 +32,7 @@
   .app .hero.hero-tunnel .hero-role-line::before,
   .app .hero.hero-tunnel .hero-role-line::after { width: 18px; }
   .app .hero.hero-tunnel .lede { font-size: 14.5px; line-height: 1.55; max-width: 302px; margin-top: 16px; }
-  .app .hero.hero-tunnel .hero-actions { margin-top: 20px; gap: 8px; width: 100%; }
+  .app .hero.hero-tunnel .hero-actions { margin-top: 28px; gap: 8px; width: 100%; }
   .app .hero.hero-tunnel .hero-actions a {
     flex: 1 1 0; min-height: 50px; padding-inline: 6px;
     font-size: 12.5px; white-space: nowrap;
