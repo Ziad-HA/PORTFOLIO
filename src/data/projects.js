@@ -27,7 +27,7 @@ export const projects = [
     highlights: ['Dedicated category and individual product pages', 'Product image galleries and product discovery interactions', 'Complete-the-outfit recommendations across categories', 'Responsive storefront layouts'],
     live: 'https://street-zeta.vercel.app/',
     repo: 'https://github.com/Ziad-HA/street',
-    image: 'https://street-zeta.vercel.app/products/hoodies/1-1.webp',
+    image: '/projects/street-preview.svg',
     alt: 'STREET streetwear storefront preview',
   },
   {
@@ -42,7 +42,7 @@ export const projects = [
     highlights: ['Shop, product details, collections, lookbook, wishlist, and bag', 'Cinematic intro and video-led hero with reduced-motion fallback', 'Interactive 3D presentation and account experience', 'Demo checkout UI — no real payments or orders are processed'],
     live: 'https://z-unseen.vercel.app/',
     repo: 'https://github.com/Ziad-HA/UNSEEN',
-    image: 'https://z-unseen.vercel.app/images/hero.jpg',
+    image: '/projects/unseen-preview.svg',
     alt: 'UNSEEN streetwear storefront preview',
   },
   {
