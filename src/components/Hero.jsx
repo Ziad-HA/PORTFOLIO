@@ -58,7 +58,7 @@ export default function Hero() {
           `translate(-50%, -50%) translate(${x}vw, ${y}vh) ` +
           `rotateY(${-lane.x * 34}deg) rotateX(${lane.y * 16}deg) scale(${scale})`
         card.style.opacity = opacity.toFixed(3)
-        card.style.filter = `brightness(${(0.3 + z * 0.55).toFixed(3)})`
+        card.style.filter = `brightness(${(0.48 + z * 0.52).toFixed(3)})`
         card.style.zIndex = String(Math.round(z * 100))
       })
     }
@@ -84,8 +84,8 @@ export default function Hero() {
         scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: 0.4 },
       })
       gsap.to('.tunnel-copy', {
-        scale: 0.94,
-        opacity: 0.3,
+        scale: 0.97,
+        opacity: 0.88,
         ease: 'none',
         scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: true },
       })

@@ -2,9 +2,9 @@
    Below: one rhythm, hairlines, numbered kickers, no empty bands. Loaded last. */
 
 /* ---------- HERO CENTRE ---------- */
-.app .hero.hero-tunnel { height: 172svh; }
+.app .hero.hero-tunnel { height: 128svh; } /* short pinned travel: no black tail before About */
 .app .hero.hero-tunnel .tunnel-shade {
-  background: radial-gradient(ellipse 58% 52% at 50% 50%, rgba(5,5,5,.9) 0%, rgba(5,5,5,.55) 58%, transparent 100%);
+  background: radial-gradient(ellipse 58% 52% at 50% 50%, rgba(5,5,5,.72) 0%, rgba(5,5,5,.34) 58%, transparent 100%);
 }
 .app .hero.hero-tunnel .tunnel-eyebrow {
   color: var(--ink); font-size: 12px; letter-spacing: .3em;
@@ -52,7 +52,14 @@
 .app .ghost { opacity: .05; }
 
 /* About */
-.app #about { padding-bottom: clamp(56px, 8vh, 88px); }
+.app #about {
+  /* About slides over the hero tail instead of waiting for a black gap. */
+  margin-top: -16svh; position: relative; z-index: 3;
+  background: #050505; border-top: 1px solid var(--line);
+  padding-top: clamp(40px, 6vh, 64px); padding-bottom: clamp(56px, 8vh, 88px);
+}
+.app .about-title { font-size: clamp(44px, 5.4vw, 78px); text-wrap: balance; }
+.app .about-title span { display: block; }
 .app .about-text { max-width: 720px; margin-top: 20px; font-size: 18px; line-height: 1.65; color: #d6d6d6; }
 .app .about-chips { margin-top: 24px; gap: 10px; }
 .app .about-chips li {
@@ -126,7 +133,8 @@
 
 /* ---------- PHONE ---------- */
 @media (max-width: 980px) {
-  .app .hero.hero-tunnel { height: 152svh; }
+  .app .hero.hero-tunnel { height: 122svh; }
+  .app #about { margin-top: -12svh; padding-top: 40px; }
   .app .hero.hero-tunnel .tunnel-copy { padding-top: 28px; }
   .app .hero.hero-tunnel .tunnel-eyebrow { font-size: 10px; letter-spacing: .2em; padding: 8px 14px; }
   .app .hero.hero-tunnel .hero-name { font-size: clamp(96px, 30vw, 140px); }
