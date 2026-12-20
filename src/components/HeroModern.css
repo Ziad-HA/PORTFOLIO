@@ -1,0 +1,248 @@
+/* Modern hero (2026-12-20): black + red, chat hook, giant type, floating project worlds.
+   Specificity beats compact/motion/upgrade hero rules imported after this file. */
+
+.app .hero.hero-modern {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: #050505;
+}
+.app .hero.hero-modern .hero-red-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(720px circle at 82% 18%, rgba(255, 46, 31, 0.16), transparent 62%),
+    radial-gradient(520px circle at 8% 88%, rgba(255, 46, 31, 0.08), transparent 60%);
+}
+.app .hero.hero-modern .hero-content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: min(1240px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(44px, 7vh, 84px) 0 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  grid-template-areas: "main cards";
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+}
+.app .hero.hero-modern .hero-main { grid-area: main; min-width: 0; }
+
+/* Chat hook: question in grey, answer in red — the reply becomes the title. */
+.app .hero.hero-modern .hero-chat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(18px, 3vh, 30px);
+  font-size: 15px;
+  font-weight: 600;
+}
+.app .hero.hero-modern .chat-q {
+  padding: 9px 16px;
+  border-radius: 20px 20px 20px 6px;
+  background: #1c1c1c;
+  color: #d8d8d8;
+  border: 1px solid rgba(242, 240, 235, 0.1);
+}
+.app .hero.hero-modern .chat-a {
+  padding: 9px 16px;
+  border-radius: 20px 20px 6px 20px;
+  background: var(--accent);
+  color: #050505;
+  box-shadow: 0 10px 34px rgba(255, 46, 31, 0.35);
+}
+
+/* Giant type */
+.app .hero.hero-modern .hero-name {
+  display: flex;
+  align-items: baseline;
+  font-size: clamp(96px, 15.5vw, 232px);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+.app .hero.hero-modern .hero-letter > span {
+  background: linear-gradient(180deg, #fff 55%, #b9b9b9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.app .hero.hero-modern .hero-letter:hover > span {
+  background: none;
+  -webkit-text-stroke: 2px var(--accent);
+}
+.app .hero.hero-modern .hero-dot { color: var(--accent); }
+.app .hero.hero-modern .hero-role-line {
+  display: block;
+  margin-top: 10px;
+  padding-bottom: 0;
+  font-size: clamp(34px, 5.6vw, 76px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.app .hero.hero-modern .hero-role-line .outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--accent);
+}
+.app .hero.hero-modern .lede {
+  max-width: 520px;
+  margin-top: 22px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #cfcfcf;
+}
+.app .hero.hero-modern .hero-actions { margin-top: 26px; }
+.app .hero.hero-modern .hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+  list-style: none;
+}
+.app .hero.hero-modern .hero-proof li span {
+  display: inline-block;
+  padding: 7px 14px;
+  border: 1px solid rgba(242, 240, 235, 0.18);
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #c4c4c4;
+}
+.app .hero.hero-modern .hero-stats { margin-top: 20px; }
+
+/* Floating project worlds */
+.app .hero.hero-modern .hero-cards {
+  grid-area: cards;
+  position: relative;
+  height: min(62vh, 560px);
+  min-height: 420px;
+  transform-style: preserve-3d;
+  perspective: 1100px;
+}
+.app .hero.hero-modern .hero-card {
+  position: absolute;
+  display: block;
+  width: min(78%, 460px);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #101010;
+  border: 1px solid rgba(242, 240, 235, 0.16);
+  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.app .hero.hero-modern .hero-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.app .hero.hero-modern .hero-card-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+.app .hero.hero-modern .hero-card-label b { color: var(--accent); }
+.app .hero.hero-modern .hero-card:hover,
+.app .hero.hero-modern .hero-card:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.72), 0 0 44px rgba(255, 46, 31, 0.28);
+  outline: none;
+}
+.app .hero.hero-modern .hero-card-1 { top: 0; right: 4%; z-index: 3; rotate: 3deg; animation: heroCardFloat 7s ease-in-out infinite alternate; }
+.app .hero.hero-modern .hero-card-2 { top: 34%; left: 0; z-index: 2; rotate: -4deg; animation: heroCardFloat 8.5s ease-in-out -2s infinite alternate; }
+.app .hero.hero-modern .hero-card-3 { bottom: 0; right: 10%; z-index: 1; rotate: 2deg; animation: heroCardFloat 9.5s ease-in-out -4s infinite alternate; }
+@keyframes heroCardFloat {
+  from { translate: 0 0; }
+  to { translate: 0 -14px; }
+}
+
+/* Meta row + scroll cue (clears the floating pill nav) */
+.app .hero.hero-modern .hero-meta {
+  position: relative;
+  z-index: 2;
+  width: min(1240px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 0 0 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+}
+.app .hero.hero-modern .hero-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--muted);
+}
+.app .hero.hero-modern .hero-scroll-cue i {
+  position: relative;
+  width: 1px;
+  height: 34px;
+  background: rgba(242, 240, 235, 0.22);
+  overflow: hidden;
+}
+.app .hero.hero-modern .hero-scroll-cue i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 100%;
+  height: 40%;
+  background: var(--accent);
+  animation: heroScrollDrop 1.8s ease-in-out infinite;
+}
+@keyframes heroScrollDrop {
+  to { top: 110%; }
+}
+
+@media (max-width: 980px) {
+  .app .hero.hero-modern { min-height: 0; }
+  .app .hero.hero-modern .hero-content {
+    grid-template-columns: 1fr;
+    grid-template-areas: "main" "cards";
+    padding-top: 40px;
+    gap: 26px;
+  }
+  .app .hero.hero-modern .hero-name { font-size: clamp(84px, 24vw, 150px); }
+  .app .hero.hero-modern .hero-role-line { font-size: clamp(30px, 9vw, 48px); }
+  .app .hero.hero-modern .hero-role-line .outline { -webkit-text-stroke-width: 1.4px; }
+  .app .hero.hero-modern .hero-cards {
+    height: auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .app .hero.hero-modern .hero-card {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    border-radius: 14px;
+  }
+  .app .hero.hero-modern .hero-card-1 { rotate: -2deg; }
+  .app .hero.hero-modern .hero-card-2 { rotate: 1.5deg; translate: 0 10px; }
+  .app .hero.hero-modern .hero-card-3 { rotate: -1deg; }
+  .app .hero.hero-modern .hero-card img { aspect-ratio: 4 / 3; }
+  .app .hero.hero-modern .hero-card-label { padding: 9px 11px; font-size: 10px; letter-spacing: 0.12em; gap: 6px; }
+  .app .hero.hero-modern .hero-meta { padding-bottom: 88px; }
+  .app .hero.hero-modern .lede { font-size: 15px; margin-top: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app .hero.hero-modern .hero-card,
+  .app .hero.hero-modern .hero-scroll-cue i::after {
+    animation: none;
+  }
+}

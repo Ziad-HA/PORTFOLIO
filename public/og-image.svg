@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#050505"/>
+  <circle cx="1030" cy="90" r="340" fill="#ff2e1f" opacity="0.14"/>
+  <rect x="84" y="96" width="300" height="52" rx="26" fill="#1c1c1c"/>
+  <text x="112" y="130" font-family="Arial, sans-serif" font-size="24" font-weight="600" fill="#d8d8d8">what do you do?</text>
+  <rect x="404" y="96" width="392" height="52" rx="26" fill="#ff2e1f"/>
+  <text x="432" y="130" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#050505">No. I'm in web design.</text>
+  <text x="78" y="400" font-family="Arial, sans-serif" font-size="215" font-weight="700" letter-spacing="-8" fill="#f2f0eb">NOBI<tspan fill="#ff2e1f">.</tspan></text>
+  <text x="86" y="492" font-family="Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="2" fill="#f2f0eb">WEB DEVELOPER</text>
+  <rect x="88" y="528" width="180" height="8" fill="#ff2e1f"/>
+  <text x="88" y="582" font-family="Arial, sans-serif" font-size="24" letter-spacing="6" fill="#a6a6a6">ALEXANDRIA, EGYPT</text>
+</svg>

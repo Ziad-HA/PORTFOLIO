@@ -36,8 +36,8 @@ export default function HeroScene3D() {
     const rig = new THREE.Group()
     scene.add(rig)
 
-    const accent = new THREE.Color('#7cc0a8')
-    const light = new THREE.Color('#cfeadf')
+    const accent = new THREE.Color('#ff2e1f')
+    const light = new THREE.Color('#ffd9d4')
 
     const knotMat = new THREE.MeshBasicMaterial({ color: accent, wireframe: true, transparent: true, opacity: 0.26 })
     const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.7, 0.46, coarse ? 110 : 200, coarse ? 12 : 18, 2, 3), knotMat)
