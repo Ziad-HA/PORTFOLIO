@@ -9,6 +9,7 @@ import './motion.css'
 import './upgrade.css'
 import './mobile.css'
 import './polish.css'
+import './phone.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

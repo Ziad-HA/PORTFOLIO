@@ -99,6 +99,15 @@ export default function Projects() {
               className={`hover-row${active === index ? ' is-active' : ''}${isOpen ? ' is-open' : ''}`}
               onPointerEnter={() => { if (canHover) setActive(index) }}
             >
+              <a
+                className="row-thumb"
+                href={project.live ?? project.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${project.title} live website`}
+              >
+                <img src={project.image} alt={project.alt} loading="lazy" decoding="async" />
+              </a>
               <div className="row-head">
                 <button
                   type="button"
