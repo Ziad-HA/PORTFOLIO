@@ -1,6 +1,6 @@
 # Nobi — Web Developer Portfolio
 
-A dark, responsive portfolio built with React, Vite, and Motion. It presents selected brand, storefront, and interactive work, technical capabilities, and contact options. Live at https://nobii.eu.org/
+A dark, responsive portfolio built with React, Vite, and Motion. It presents selected brand, storefront, and interactive work, technical capabilities, and contact options. Live at https://nobii.vercel.app/
 
 ## Stack
 
