@@ -8,6 +8,7 @@ import './compact.css'
 import './motion.css'
 import './upgrade.css'
 import './mobile.css'
+import './polish.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

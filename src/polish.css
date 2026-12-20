@@ -1,0 +1,161 @@
+/* Final polish 2026-12-20: hero centre type is the moment; tunnel is backdrop.
+   Below: one rhythm, hairlines, numbered kickers, no empty bands. Loaded last. */
+
+/* ---------- HERO CENTRE ---------- */
+.app .hero.hero-tunnel { height: 172svh; }
+.app .hero.hero-tunnel .tunnel-shade {
+  background: radial-gradient(ellipse 58% 52% at 50% 50%, rgba(5,5,5,.9) 0%, rgba(5,5,5,.55) 58%, transparent 100%);
+}
+.app .hero.hero-tunnel .tunnel-eyebrow {
+  color: var(--ink); font-size: 12px; letter-spacing: .3em;
+  border: 1px solid var(--line); border-radius: 999px; padding: 9px 18px;
+  background: rgba(5,5,5,.55);
+}
+.app .hero.hero-tunnel .hero-name {
+  font-size: clamp(120px, 19vw, 300px); line-height: .8; letter-spacing: -.05em;
+}
+.app .hero.hero-tunnel .hero-letter > span {
+  background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--ink);
+}
+.app .hero.hero-tunnel .hero-role-line {
+  display: flex; align-items: center; justify-content: center; gap: clamp(14px, 3vw, 34px);
+  margin-top: clamp(14px, 2.4vh, 26px);
+  font-size: clamp(42px, 7.2vw, 96px); line-height: .95; letter-spacing: -.015em; white-space: nowrap;
+}
+.app .hero.hero-tunnel .hero-role-line::before,
+.app .hero.hero-tunnel .hero-role-line::after {
+  content: ''; height: 2px; width: clamp(28px, 7vw, 110px); background: var(--accent); flex: none;
+}
+.app .hero.hero-tunnel .hero-role-line .role-web { color: var(--accent); }
+.app .hero.hero-tunnel .lede { max-width: 520px; margin-top: 24px; font-size: 17px; color: #cfcfcf; }
+.app .hero.hero-tunnel .hero-actions { margin-top: 30px; }
+.app .btn-primary { background: var(--accent); color: #050505; font-weight: 700; }
+.app .btn-primary:hover { background: var(--ink); }
+.app .btn-ghost { border: 1px solid rgba(242,240,235,.35); background: rgba(5,5,5,.45); }
+.app .btn-ghost:hover { border-color: var(--accent); color: var(--accent-light); }
+
+/* ---------- SECTIONS RHYTHM ---------- */
+.app .section {
+  width: min(1240px, calc(100% - 48px)); margin: 0 auto;
+  padding: clamp(56px, 8vh, 88px) 0;
+}
+.app .section + .section { padding-top: clamp(56px, 8vh, 88px); border-top: 1px solid var(--line); }
+.app .kicker {
+  color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase;
+}
+.app .section-head h2, .app .about-title {
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(44px, 6.4vw, 88px); line-height: .95; letter-spacing: -.03em; margin-top: 14px;
+}
+.app .section-head h2 span, .app .about-title span { color: var(--accent); }
+.app .section-head .hint { display: block; max-width: 560px; margin-top: 16px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.app .ghost { opacity: .05; }
+
+/* About */
+.app #about { padding-bottom: clamp(56px, 8vh, 88px); }
+.app .about-text { max-width: 720px; margin-top: 20px; font-size: 18px; line-height: 1.65; color: #d6d6d6; }
+.app .about-chips { margin-top: 24px; gap: 10px; }
+.app .about-chips li {
+  padding: 10px 18px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  border-radius: 999px; transition: border-color .25s, color .25s;
+}
+.app .about-chips li:hover { border-color: var(--accent); color: var(--accent-light); }
+
+/* Work rows */
+.app .hover-list { margin-top: 36px; border-top: 1px solid var(--line); }
+.app .row-main { min-height: 104px; padding: 20px 4px; }
+.app .row-title { font-size: clamp(40px, 5.6vw, 72px); line-height: .95; letter-spacing: -.02em; }
+.app .row-num { color: var(--accent); font-weight: 700; }
+.app .row-sub { letter-spacing: .18em; }
+.app .row-panel { padding: 8px 4px 40px; gap: 32px; }
+.app .row-panel-img { border-radius: 6px; border: 1px solid var(--line); }
+.app .tags li { border-radius: 999px; padding: 7px 14px; font-size: 12px; letter-spacing: .08em; }
+.app .project-links a { color: var(--accent-light); font-weight: 700; letter-spacing: .12em; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Skills + services */
+.app .skill-tabs { margin-top: 30px; gap: 10px; flex-wrap: wrap; }
+.app .skill-tabs button {
+  min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--line);
+  background: transparent; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700;
+  letter-spacing: .06em; cursor: pointer; transition: border-color .25s, background .25s, color .25s;
+}
+.app .skill-tabs button span { color: var(--accent); margin-left: 8px; }
+.app .skill-tabs button:hover { border-color: var(--accent); }
+.app .skill-tabs button.active { background: var(--accent); border-color: var(--accent); color: #050505; }
+.app .skill-tabs button.active span { color: #050505; }
+.app .skill-grid { margin-top: 20px; gap: 12px; }
+.app .skill-grid li {
+  background: #0d0d0d; border: 1px solid var(--line); border-radius: 6px; padding: 20px;
+  transition: border-color .25s;
+}
+.app .skill-grid li:hover { border-color: rgba(255,46,31,.55); }
+.app .skill-grid li span { font-family: var(--font-display); font-weight: 700; font-size: 19px; }
+.app .skill-grid em { display: block; margin-top: 6px; color: var(--muted); font-style: normal; font-size: 13.5px; }
+.app .services-heading { margin-top: 56px; }
+.app .services-heading h3 { font-family: var(--font-display); font-size: clamp(28px, 3.6vw, 44px); letter-spacing: -.02em; margin-top: 12px; }
+.app .service-grid { margin-top: 24px; gap: 12px; }
+.app .service-card {
+  background: #0d0d0d; border: 1px solid var(--line); border-top: 2px solid var(--line);
+  border-radius: 6px; padding: 26px; height: 100%; transition: border-color .25s;
+}
+.app .service-card:hover { border-top-color: var(--accent); }
+.app .service-number { color: var(--accent); font-family: var(--font-display); font-weight: 700; letter-spacing: .2em; }
+.app .service-card h3 { font-family: var(--font-display); font-size: 24px; margin: 14px 0 10px; letter-spacing: -.01em; }
+.app .service-card p { display: block; color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+/* Contact + footer */
+.app .contact-panel {
+  background: #0a0a0a; border: 1px solid var(--line); border-radius: 8px;
+  padding: clamp(36px, 6vw, 72px);
+}
+.app .contact-panel h2 {
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(48px, 7.4vw, 104px); line-height: .92; letter-spacing: -.03em; margin-top: 16px;
+}
+.app .contact-panel h2 span { color: var(--accent); }
+.app .contact-intro { max-width: 560px; margin-top: 20px; font-size: 17px; line-height: 1.65; color: #d6d6d6; }
+.app .contact-row { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+.app .contact-row > a { min-height: 56px; display: inline-flex; align-items: center; padding: 0 30px; }
+.app .contact-socials { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; }
+.app .contact-socials a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 13px; }
+.app .contact-socials a:hover { color: var(--accent-light); }
+.app .contact-socials span { color: var(--muted); font-size: 13px; letter-spacing: .08em; }
+.app .site-footer { margin-top: clamp(48px, 7vh, 80px); padding-top: 40px; border-top: 1px solid var(--line); }
+.app .footer-wordmark { font-size: clamp(120px, 21vw, 300px); line-height: .82; letter-spacing: -.05em; }
+.app .footer-bar { margin-top: 28px; padding-bottom: 96px; letter-spacing: .14em; }
+
+/* ---------- PHONE ---------- */
+@media (max-width: 980px) {
+  .app .hero.hero-tunnel { height: 152svh; }
+  .app .hero.hero-tunnel .tunnel-copy { padding-top: 28px; }
+  .app .hero.hero-tunnel .tunnel-eyebrow { font-size: 10px; letter-spacing: .2em; padding: 8px 14px; }
+  .app .hero.hero-tunnel .hero-name { font-size: clamp(96px, 30vw, 140px); }
+  .app .hero.hero-tunnel .hero-role-line { font-size: clamp(30px, 9.6vw, 46px); gap: 12px; }
+  .app .hero.hero-tunnel .hero-role-line::before,
+  .app .hero.hero-tunnel .hero-role-line::after { width: 22px; }
+  .app .hero.hero-tunnel .lede { font-size: 15px; margin-top: 18px; max-width: 330px; }
+  .app .section { width: calc(100% - 36px); padding: 48px 0; }
+  .app .section + .section { padding-top: 48px; }
+  .app .section-head h2, .app .about-title { font-size: clamp(36px, 10.5vw, 48px); }
+  .app .about-text { font-size: 16px; }
+  .app .row-main { min-height: 84px; padding: 16px 2px; }
+  .app .row-title { font-size: clamp(32px, 9.6vw, 44px); }
+  .app .skill-tabs button { min-height: 46px; padding: 0 16px; font-size: 13px; }
+  .app .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .app .skill-grid li { padding: 16px 14px; justify-content: flex-start; text-align: left; }
+  .app .skill-grid li span { font-size: 16px; }
+  .app .skill-grid em { display: block; font-size: 12px; }
+  .app .services-heading { margin-top: 40px; }
+  .app .service-grid { grid-template-columns: 1fr; }
+  .app .service-card { padding: 22px; min-height: 0; }
+  .app .service-card h3 { font-size: 21px; }
+  .app .service-card p { font-size: 14.5px; }
+  .app .contact-panel { padding: 30px 22px; }
+  .app .contact-panel h2 { font-size: clamp(42px, 12.5vw, 58px); }
+  .app .contact-row > a { flex: 1 1 0; justify-content: center; padding: 0 10px; font-size: 13.5px; white-space: nowrap; }
+  .app .footer-wordmark { font-size: clamp(96px, 29vw, 150px); }
+  .app .footer-bar { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app .hero.hero-tunnel { height: 100svh; }
+}

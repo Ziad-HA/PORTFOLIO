@@ -58,7 +58,7 @@ export default function Hero() {
           `translate(-50%, -50%) translate(${x}vw, ${y}vh) ` +
           `rotateY(${-lane.x * 34}deg) rotateX(${lane.y * 16}deg) scale(${scale})`
         card.style.opacity = opacity.toFixed(3)
-        card.style.filter = `brightness(${(0.42 + z * 0.58).toFixed(3)})`
+        card.style.filter = `brightness(${(0.3 + z * 0.55).toFixed(3)})`
         card.style.zIndex = String(Math.round(z * 100))
       })
     }
@@ -143,7 +143,7 @@ export default function Hero() {
 
         <div className="tunnel-copy">
           <motion.p className="tunnel-eyebrow" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: T, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
-            SELECTED WORK <b>01—05</b> / SCROLL THROUGH
+            PORTFOLIO — SELECTED WORK <b>01—05</b>
           </motion.p>
 
           <h1 className="hero-title" aria-label="Nobi, Web Developer">
@@ -156,12 +156,12 @@ export default function Hero() {
               <span className="hero-dot" aria-hidden="true">.</span>
             </span>
             <motion.span className="hero-role-line" aria-hidden="true" initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: T + 0.75, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
-              <span className="outline">WEB</span> DEVELOPER
+              <span className="role-web">WEB</span> DEVELOPER
             </motion.span>
           </h1>
 
           <motion.p className="lede" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: T + 0.95 }}>
-            I build websites for brands and businesses — storefronts and interactive brand experiences with smooth motion and precise mobile sizing.
+            Brand sites and storefronts that sell. React, motion, precise on every screen.
           </motion.p>
 
           <motion.div className="hero-actions" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: T + 1.15 }}>
