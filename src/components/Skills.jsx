@@ -1,15 +1,18 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 
-const categories = ['All', 'Frontend', 'UI & UX', 'Tools']
+const categories = ['All', 'Web Development', 'UI & UX', 'Tools']
 const skills = [
-  { name: 'React', level: 'Component-based UI', category: 'Frontend' },
-  { name: 'JavaScript', level: 'ES6+', category: 'Frontend' },
-  { name: 'Next.js', level: 'React framework', category: 'Frontend' },
-  { name: 'HTML & CSS', level: 'Web fundamentals', category: 'Frontend' },
-  { name: 'Tailwind CSS', level: 'Utility-first styling', category: 'Frontend' },
-  { name: 'Responsive Design', level: 'Mobile-first layouts', category: 'Frontend' },
-  { name: 'React Three Fiber', level: '3D web experiences', category: 'Frontend' },
+  { name: 'React', level: 'Component-based UI', category: 'Web Development' },
+  { name: 'JavaScript', level: 'ES6+', category: 'Web Development' },
+  { name: 'Next.js', level: 'React framework', category: 'Web Development' },
+  { name: 'HTML & CSS', level: 'Web fundamentals', category: 'Web Development' },
+  { name: 'Tailwind CSS', level: 'Utility-first styling', category: 'Web Development' },
+  { name: 'Responsive Design', level: 'Mobile-first layouts', category: 'Web Development' },
+  { name: 'React Three Fiber', level: '3D web experiences', category: 'Web Development' },
+  { name: 'Node.js', level: 'Server-side JavaScript', category: 'Web Development' },
+  { name: 'Express', level: 'APIs and web services', category: 'Web Development' },
+  { name: 'MongoDB', level: 'Document database', category: 'Web Development' },
   { name: 'UI Implementation', level: 'Design to code', category: 'UI & UX' },
   { name: 'Figma', level: 'Interface design tool', category: 'UI & UX' },
   { name: 'Git & GitHub', level: 'Version control', category: 'Tools' },
@@ -20,7 +23,7 @@ const skills = [
 const services = [
   { number: '01', title: 'Business websites', copy: 'Responsive websites that explain what you offer and make it easy for customers to take the next step.' },
   { number: '02', title: 'Landing pages', copy: 'Focused pages for a product, service, campaign, or personal brand — built around a clear call to action.' },
-  { number: '03', title: 'React interfaces', copy: 'Interactive frontend experiences with reusable components, thoughtful states, and clean navigation.' },
+  { number: '03', title: 'React interfaces', copy: 'Interactive web experiences with reusable components, thoughtful states, and clean navigation.' },
   { number: '04', title: 'UI development', copy: 'Turning an existing design or reference into a polished, responsive implementation.' },
 ]
 
@@ -33,7 +36,7 @@ export default function Skills() {
       <div className="section-head">
         <p className="kicker">03 — EXPERTISE</p>
         <h2>WHAT I BRING<br /><span>TO THE BUILD.</span></h2>
-        <p className="hint">A focused frontend toolkit for building responsive, polished web experiences.</p>
+        <p className="hint">A focused web development toolkit, with UI/UX as a supporting skill for building responsive, polished web experiences.</p>
       </div>
 
       <div className="skill-tabs" role="tablist" aria-label="Skill categories">

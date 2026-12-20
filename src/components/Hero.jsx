@@ -7,6 +7,7 @@ import HeroScene from './HeroScene'
 import GhostText from './GhostText'
 import CodeTerminal from './CodeTerminal'
 import { projects } from '../data/projects'
+import { whatsappMessage, whatsappNumber } from '../data/contact'
 import './HeroMotion.css'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
@@ -16,7 +17,7 @@ const HeroScene3D = lazy(() => import('./HeroScene3D'))
 // The preloader is still sliding away for ~0.9s, so the hero waits a beat and then plays in order.
 const T = 0.7
 
-const tags = ['React', 'Next.js', 'Responsive UI', 'Interaction design']
+const tags = ['React', 'Next.js', 'Node.js', 'MongoDB']
 const symbols = ['</>', '{ }', '=>', '( )', ';', '[ ]', '//', '&&']
 
 export default function Hero() {
@@ -98,12 +99,12 @@ export default function Hero() {
 
         <div className="hero-copy">
           <motion.p className="lede" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: T + 0.95 }}>
-            I design and build responsive websites and digital experiences for brands and businesses — with a focus on thoughtful UI, smooth interactions, and reliable frontend code.
+            I build websites for brands and businesses — from commercial invitation platforms to storefronts — with thoughtful UI, smooth interactions, and reliable code.
           </motion.p>
 
           <motion.div className="hero-actions" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: T + 1.15 }}>
             <a className="btn-primary" href="#work">Explore my work <span className="btn-arrow" aria-hidden="true">↗</span></a>
-            <a className="btn-ghost" href="#contact">Start a project</a>
+            <a className="btn-ghost" href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
           </motion.div>
           <ul className="hero-proof" aria-label="Core focus">
             {tags.map((tag, i) => (

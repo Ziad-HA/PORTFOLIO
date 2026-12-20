@@ -23,7 +23,7 @@
 .app .project-card:first-child { grid-column: 1 / -1; }
 .app .project-media { height: auto; aspect-ratio: 2.26 / 1; }
 .app .project-media img { padding: 0; width: 100%; height: 100%; object-fit: cover; }
-/* STREET is the featured project: full width on top */
+/* First (commercial) project is featured: full width on top */
 .app .project-card:first-child .project-body h3 { font-size: clamp(22px, 3.4vw, 36px); }
 .app .project-body { padding: 18px; }
 .app .project-body h3 { font-size: 22px; }
@@ -59,11 +59,11 @@
   .app .service-card h3 { font-size: 14px; margin: 0; }
   .app .contact-panel { padding: 26px 18px; }
 
-  /* shorter hero: less air, long paragraph and footer line removed */
+  /* shorter hero: less air; value proposition stays visible on phones */
   .app .hero { min-height: 0; }
   .app .hero .hero-content { padding-top: 96px; padding-bottom: 24px; gap: 24px; }
   .app .hero .eyebrow { margin-bottom: 10px; }
-  .app .hero .lede,
+  .app .hero .lede { font-size: 15px; line-height: 1.55; margin-top: 14px; }
   .app .hero .hero-proof,
   .app .hero .hero-meta { display: none; }
   .app .hero .hero-actions { margin-top: 20px; }

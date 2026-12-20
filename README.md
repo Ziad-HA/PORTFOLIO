@@ -1,6 +1,6 @@
-# Ziad Hesham — Frontend Developer Portfolio
+# Nobi — Web Developer Portfolio
 
-A dark, responsive portfolio built with React, Vite, and Motion. It presents selected frontend projects, technical capabilities, and contact options.
+A dark, responsive portfolio built with React, Vite, and Motion. It presents commercial platforms first, then selected brand and storefront work, technical capabilities, and contact options. Live at https://nobii.eu.org/
 
 ## Stack
 

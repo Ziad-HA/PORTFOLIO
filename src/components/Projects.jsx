@@ -74,13 +74,13 @@ export default function Projects() {
         <div className="section-head">
           <p className="kicker">02 — SELECTED WORK</p>
           <h2>BUILT TO BE<br /><span>EXPERIENCED.</span></h2>
-          <p className="hint">A selection of frontend projects exploring e-commerce and brand experiences.</p>
+          <p className="hint">Commercial platforms first — real products people order from — then selected brand and storefront work.</p>
         </div>
 
         <div className="project-grid">
           {projects.map((project) => (
             <article key={project.number} className="project-card featured-project">
-              <a className="project-media" href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} live website`}>
+              <a className="project-media" href={project.live ?? project.repo} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} ${project.live ? 'live website' : 'source code'}`}>
                 <img src={project.image} alt={project.alt} loading="lazy" decoding="async" width="1200" height="760" onError={(e) => { e.currentTarget.style.display = 'none' }} />
                 <div className="project-image-overlay"><span>{project.number} / SELECTED WORK</span><span>VIEW LIVE</span></div>
                 <div className="project-scan" />
@@ -103,8 +103,8 @@ export default function Projects() {
 
                 <ul className="tags">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
                 <div className="project-links">
-                  <a href={project.live} target="_blank" rel="noopener noreferrer">{project.liveLabel ?? 'LIVE DEMO'}</a>
-                  <a href={project.repo} target="_blank" rel="noopener noreferrer">SOURCE CODE</a>
+                  {project.live && <a href={project.live} target="_blank" rel="noopener noreferrer">{project.liveLabel ?? 'LIVE DEMO'}</a>}
+                  {project.repo && <a href={project.repo} target="_blank" rel="noopener noreferrer">SOURCE CODE</a>}
                 </div>
               </div>
             </article>
