@@ -1,0 +1,218 @@
+/* 3D project tunnel hero (2026-12-20): five project worlds repeated in rings,
+   receding to a red vanishing point; scroll travels through, mouse steers.
+   CSS 3D transforms only — no WebGL. Specificity beats compact/motion/upgrade/mobile. */
+
+.app .hero.hero-tunnel {
+  position: relative;
+  height: 240svh;
+  background: #050505;
+}
+.app .hero.hero-tunnel .tunnel-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.app .hero.hero-tunnel .tunnel-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 900px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.app .hero.hero-tunnel .tunnel-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(280px, 30vw, 440px);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #101010;
+  border: 1px solid rgba(242, 240, 235, 0.2);
+  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.app .hero.hero-tunnel .tunnel-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+.app .hero.hero-tunnel .tunnel-card-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 15px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+.app .hero.hero-tunnel .tunnel-card-label b { color: var(--accent); }
+/* The vanishing point: one red signal at the end of the tunnel. */
+.app .hero.hero-tunnel .tunnel-vanish {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 120px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 46, 31, 0.55) 0%, rgba(255, 46, 31, 0.12) 45%, transparent 70%);
+  opacity: 0.55;
+}
+/* Calm centre so the type reads over the tunnel. */
+.app .hero.hero-tunnel .tunnel-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 62% 54% at 50% 50%, rgba(5, 5, 5, 0.82) 0%, rgba(5, 5, 5, 0.45) 55%, transparent 100%);
+}
+
+.app .hero.hero-tunnel .tunnel-copy {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: min(1240px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(36px, 6vh, 72px) 0 12px;
+  will-change: transform, opacity;
+}
+.app .hero.hero-tunnel .tunnel-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--muted);
+  margin-bottom: clamp(14px, 2.6vh, 26px);
+}
+.app .hero.hero-tunnel .tunnel-eyebrow b { color: var(--accent); }
+.app .hero.hero-tunnel .hero-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  font-size: clamp(104px, 17vw, 252px);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+.app .hero.hero-tunnel .hero-letter > span {
+  background: linear-gradient(180deg, #fff 55%, #b9b9b9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.app .hero.hero-tunnel .hero-dot { color: var(--accent); }
+.app .hero.hero-tunnel .hero-role-line {
+  display: block;
+  margin-top: 12px;
+  font-size: clamp(36px, 6vw, 82px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.app .hero.hero-tunnel .hero-role-line .outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--accent);
+}
+.app .hero.hero-tunnel .lede {
+  max-width: 540px;
+  margin-top: 22px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #d6d6d6;
+}
+.app .hero.hero-tunnel .hero-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.app .hero.hero-tunnel .hero-actions a { min-height: 52px; }
+
+/* Meta row + scroll cue (clears the floating pill nav) */
+.app .hero.hero-tunnel .hero-meta {
+  position: relative;
+  z-index: 2;
+  width: min(1240px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 0 0 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+}
+.app .hero.hero-tunnel .hero-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--muted);
+}
+.app .hero.hero-tunnel .hero-scroll-cue i {
+  position: relative;
+  width: 1px;
+  height: 34px;
+  background: rgba(242, 240, 235, 0.22);
+  overflow: hidden;
+}
+.app .hero.hero-tunnel .hero-scroll-cue i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 100%;
+  height: 40%;
+  background: var(--accent);
+  animation: tunnelScrollDrop 1.8s ease-in-out infinite;
+}
+@keyframes tunnelScrollDrop {
+  to { top: 110%; }
+}
+
+/* Phone: lighter tunnel (two rings), precise type, equal buttons. */
+@media (max-width: 980px) {
+  .app .hero.hero-tunnel { height: 200svh; }
+  .app .hero.hero-tunnel .tunnel-ring-2 { display: none; }
+  .app .hero.hero-tunnel .tunnel-card { width: clamp(210px, 58vw, 300px); border-radius: 12px; }
+  .app .hero.hero-tunnel .tunnel-card-label { padding: 8px 11px; font-size: 10px; letter-spacing: 0.12em; gap: 6px; }
+  .app .hero.hero-tunnel .tunnel-shade {
+    background: radial-gradient(ellipse 88% 58% at 50% 50%, rgba(5, 5, 5, 0.86) 0%, rgba(5, 5, 5, 0.5) 58%, transparent 100%);
+  }
+  .app .hero.hero-tunnel .tunnel-copy { padding-top: 34px; }
+  .app .hero.hero-tunnel .tunnel-eyebrow { font-size: 10.5px; letter-spacing: 0.18em; }
+  .app .hero.hero-tunnel .hero-name { font-size: clamp(88px, 27vw, 132px); }
+  .app .hero.hero-tunnel .hero-role-line { font-size: clamp(30px, 9.4vw, 44px); margin-top: 8px; }
+  .app .hero.hero-tunnel .hero-role-line .outline { -webkit-text-stroke-width: 1.4px; }
+  .app .hero.hero-tunnel .lede { font-size: 15px; line-height: 1.55; margin-top: 16px; max-width: 340px; }
+  .app .hero.hero-tunnel .hero-actions { margin-top: 22px; width: 100%; max-width: 360px; flex-wrap: nowrap; }
+  .app .hero.hero-tunnel .hero-actions a {
+    flex: 1 1 0;
+    min-height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-inline: 10px;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+  .app .hero.hero-tunnel .hero-meta { padding-bottom: 88px; }
+  .app .hero.hero-tunnel .hero-meta .pulse { white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app .hero.hero-tunnel { height: 100svh; }
+  .app .hero.hero-tunnel .hero-scroll-cue i::after { animation: none; }
+}

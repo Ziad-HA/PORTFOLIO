@@ -3,74 +3,123 @@ import { motion } from 'motion/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import HeroScene from './HeroScene'
 import { projects } from '../data/projects'
 import { whatsappMessage, whatsappNumber } from '../data/contact'
-import './HeroModern.css'
+import './HeroTunnel.css'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 // The preloader is still sliding away for ~0.9s, so the hero waits a beat and then plays in order.
 const T = 0.7
 
-const tags = ['React', 'Next.js', 'Node.js', 'MongoDB']
-// Floating worlds: three of the five projects, each card links into the work list.
-const cards = [projects[0], projects[3], projects[1]]
+// Tunnel lanes: where each project lives on the tunnel walls (x/y direction from centre).
+const lanes = [
+  { x: -1, y: -0.58 },
+  { x: 1, y: -0.52 },
+  { x: -1.06, y: 0.46 },
+  { x: 1.06, y: 0.52 },
+  { x: 0, y: -1.02 },
+]
+// Three rings of the five projects receding to the vanishing point.
+const rings = [0, 0.34, 0.67]
+const tunnelCards = rings.flatMap((ringDepth, ring) =>
+  projects.map((project, i) => ({
+    project,
+    ring,
+    lane: lanes[i],
+    depth: (ringDepth + i * 0.055) % 1,
+  })),
+)
+
+const clamp01 = (v) => Math.min(1, Math.max(0, v))
+const smooth = (a, b, v) => {
+  const t = clamp01((v - a) / (b - a))
+  return t * t * (3 - 2 * t)
+}
 
 export default function Hero() {
   const root = useRef(null)
 
   useGSAP(() => {
+    const cards = gsap.utils.toArray('.tunnel-card')
+    const stage = root.current.querySelector('.tunnel-stage')
+
+    // One depth model for every card: z 0 = vanishing point, z 1 = passing the camera.
+    const render = (travel) => {
+      cards.forEach((card, i) => {
+        const { lane, depth } = tunnelCards[i]
+        const z = (depth + travel) % 1
+        const spread = 0.16 + z * 1.12
+        const x = lane.x * spread * 52
+        const y = lane.y * spread * 44
+        const scale = 0.32 + z * z * 1.5
+        const opacity = smooth(0, 0.14, z) * (1 - smooth(0.9, 1, z))
+        card.style.transform =
+          `translate(-50%, -50%) translate(${x}vw, ${y}vh) ` +
+          `rotateY(${-lane.x * 34}deg) rotateX(${lane.y * 16}deg) scale(${scale})`
+        card.style.opacity = opacity.toFixed(3)
+        card.style.filter = `brightness(${(0.42 + z * 0.58).toFixed(3)})`
+        card.style.zIndex = String(Math.round(z * 100))
+      })
+    }
+
     const mm = gsap.matchMedia()
+
+    mm.add('(prefers-reduced-motion: reduce)', () => {
+      render(0.16)
+    })
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const letters = gsap.utils.toArray('.hero-letter > span')
-
       gsap.from(letters, { yPercent: 125, skewX: -14, duration: 1.1, stagger: 0.09, delay: T + 0.15, ease: 'power4.out', clearProps: 'skewX' })
-      gsap.from('.hero-stat-number', { textContent: 0, duration: 1.4, delay: T + 1.5, ease: 'power2.out', snap: { textContent: 1 }, onUpdate() { this.targets()[0].textContent = String(Math.round(this.targets()[0].textContent)).padStart(2, '0') } })
+      gsap.fromTo(stage, { opacity: 0 }, { opacity: 1, duration: 1.4, delay: T, ease: 'power2.out' })
 
-      // Scroll storytelling: type drifts apart, cards sink at different speeds.
-      letters.forEach((letter, i) => {
-        gsap.to(letter, {
-          y: -(40 + i * 34),
-          ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
-        })
+      // Scroll = travel through the tunnel; type recedes as you pass through.
+      const state = { travel: 0 }
+      render(0)
+      gsap.to(state, {
+        travel: 1.7,
+        ease: 'none',
+        onUpdate: () => render(state.travel),
+        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: 0.4 },
       })
-      gsap.utils.toArray('.hero-card').forEach((card, i) => {
-        gsap.to(card, {
-          y: 60 + i * 55,
-          ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
-        })
+      gsap.to('.tunnel-copy', {
+        scale: 0.9,
+        opacity: 0.18,
+        ease: 'none',
+        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: true },
+      })
+      gsap.to('.tunnel-vanish', {
+        scale: 2.6,
+        opacity: 0.9,
+        ease: 'none',
+        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: true },
       })
 
       if (window.matchMedia('(pointer: fine)').matches) {
-        // Cursor-reactive depth: the card stack tilts toward the pointer.
-        const stack = root.current.querySelector('.hero-cards')
-        if (stack) {
-          const rx = gsap.quickTo(stack, 'rotationX', { duration: 0.7, ease: 'power3' })
-          const ry = gsap.quickTo(stack, 'rotationY', { duration: 0.7, ease: 'power3' })
-          const move = (e) => {
-            ry((e.clientX / window.innerWidth - 0.5) * 14)
-            rx((0.5 - e.clientY / window.innerHeight) * 10)
-          }
-          const leave = () => { rx(0); ry(0) }
-          root.current.addEventListener('pointermove', move)
-          root.current.addEventListener('pointerleave', leave)
+        // Mouse steers the vanishing point.
+        const sx = gsap.quickTo(stage, 'x', { duration: 0.9, ease: 'power3' })
+        const sy = gsap.quickTo(stage, 'y', { duration: 0.9, ease: 'power3' })
+        const move = (e) => {
+          sx((e.clientX / window.innerWidth - 0.5) * -34)
+          sy((e.clientY / window.innerHeight - 0.5) * -22)
         }
+        const leave = () => { sx(0); sy(0) }
+        root.current.addEventListener('pointermove', move)
+        root.current.addEventListener('pointerleave', leave)
+
         // Magnetic buttons.
         gsap.utils.toArray('.hero-actions a').forEach((btn) => {
           const x = gsap.quickTo(btn, 'x', { duration: 0.5, ease: 'power3' })
           const y = gsap.quickTo(btn, 'y', { duration: 0.5, ease: 'power3' })
-          const move = (e) => {
+          const btnMove = (e) => {
             const r = btn.getBoundingClientRect()
             x((e.clientX - (r.left + r.width / 2)) * 0.28)
             y((e.clientY - (r.top + r.height / 2)) * 0.4)
           }
-          const leave = () => { x(0); y(0) }
-          btn.addEventListener('pointermove', move)
-          btn.addEventListener('pointerleave', leave)
+          const btnLeave = () => { x(0); y(0) }
+          btn.addEventListener('pointermove', btnMove)
+          btn.addEventListener('pointerleave', btnLeave)
         })
       }
     })
@@ -79,21 +128,23 @@ export default function Hero() {
   }, { scope: root })
 
   return (
-    <section id="top" className="hero hero-modern" ref={root}>
-      <div className="hero-canvas">
-        <HeroScene />
-      </div>
-      <div className="hero-vignette" />
-      <div className="hero-red-glow" aria-hidden="true" />
+    <section id="top" className="hero hero-tunnel" ref={root}>
+      <div className="tunnel-sticky">
+        <div className="tunnel-stage" aria-hidden="true">
+          {tunnelCards.map(({ project, ring }) => (
+            <div className={`tunnel-card tunnel-ring-${ring}`} key={`${project.number}-${ring}`}>
+              <img src={project.image} alt="" loading={ring === 0 ? 'eager' : 'lazy'} decoding="async" />
+              <span className="tunnel-card-label"><b>{project.number}</b> {project.title.split(' — ')[0]}</span>
+            </div>
+          ))}
+          <div className="tunnel-vanish" />
+        </div>
+        <div className="tunnel-shade" aria-hidden="true" />
 
-      <div className="hero-content">
-        <div className="hero-main">
-          <motion.div className="hero-chat" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: T, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
-            <span className="chat-q">what do you do?</span>
-            <motion.span className="chat-a" initial={{ opacity: 0, scale: 0.8, y: 8 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: T + 0.45, type: 'spring', stiffness: 320, damping: 20 }}>
-              No. I&rsquo;m in web design.
-            </motion.span>
-          </motion.div>
+        <div className="tunnel-copy">
+          <motion.p className="tunnel-eyebrow" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: T, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
+            SELECTED WORK <b>01—05</b> / SCROLL THROUGH
+          </motion.p>
 
           <h1 className="hero-title" aria-label="Nobi, Web Developer">
             <span className="hero-name" aria-hidden="true">
@@ -117,41 +168,12 @@ export default function Hero() {
             <a className="btn-primary" href="#work">Explore my work <span className="btn-arrow" aria-hidden="true">↗</span></a>
             <a className="btn-ghost" href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
           </motion.div>
-
-          <ul className="hero-proof" aria-label="Core focus">
-            {tags.map((tag, i) => (
-              <motion.li key={tag} initial={{ opacity: 0, scale: 0.6, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: T + 1.35 + i * 0.1, type: 'spring', stiffness: 260, damping: 18 }}>
-                <span style={{ '--i': i }}>{tag}</span>
-              </motion.li>
-            ))}
-          </ul>
-
-          <motion.p className="hero-stats" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: T + 1.8 }}>
-            <b className="hero-stat-number">{String(projects.length).padStart(2, '0')}</b> SELECTED PROJECTS <i aria-hidden="true">/</i> ALEXANDRIA, EGYPT
-          </motion.p>
         </div>
 
-        <div className="hero-cards" aria-label="Selected project previews">
-          {cards.map((project, i) => (
-            <motion.a
-              key={project.number}
-              className={`hero-card hero-card-${i + 1}`}
-              href="#work"
-              aria-label={`${project.title} — see it in selected work`}
-              initial={{ opacity: 0, y: 70 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: T + 0.85 + i * 0.16, duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <img src={project.image} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
-              <span className="hero-card-label"><b>{project.number}</b> {project.title.split(' — ')[0]}</span>
-            </motion.a>
-          ))}
+        <div className="hero-meta">
+          <span className="pulse">OPEN TO SELECT PROJECTS</span>
+          <a className="hero-scroll-cue" href="#work">SCROLL <i aria-hidden="true" /></a>
         </div>
-      </div>
-
-      <div className="hero-meta">
-        <span className="pulse">OPEN TO SELECT PROJECTS</span>
-        <a className="hero-scroll-cue" href="#work">SCROLL <i aria-hidden="true" /></a>
       </div>
     </section>
   )
